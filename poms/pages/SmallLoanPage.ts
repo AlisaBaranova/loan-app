@@ -1,4 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test'
+import {LoanCalculatorOrganism} from "../organisms/LoanCalculatorOrganism";
+
 
 export class SmallLoanPage {
     readonly page: Page
@@ -6,6 +8,7 @@ export class SmallLoanPage {
     readonly period: Locator
     readonly applyBtn: Locator
     readonly infoImage: Locator
+    readonly calculator: LoanCalculatorOrganism;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +16,7 @@ export class SmallLoanPage {
         this.period = page.getByTestId('ib-small-loan-calculator-field-period')
         this.applyBtn = page.getByTestId('id-small-loan-calculator-field-apply')
         this.infoImage = page.getByTestId('id-image-element-button-image-2')
+        this.calculator = new LoanCalculatorOrganism(page);
     }
 
     async goToPage(url: string) {
